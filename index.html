@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="player">
+      <h2>Music Player</h2>
+
+      <div class="cover" id="cover">
+        <span>&#9835;</span>
+      </div>
+
+      <h3 id="title">Midnight Neon Drift</h3>
+      <p id="artist">Aria Chen</p>
+
+      <div class="progress-box">
+        <div class="time">
+          <span id="current-time">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+        <input type="range" id="progress" value="0" min="0" max="100" step="0.1" />
+      </div>
+
+      <div class="controls">
+        <button id="prev" type="button" title="Previous">&#9198;</button>
+        <button id="play" type="button" class="play-btn" title="Play / Pause">&#9654;</button>
+        <button id="next" type="button" title="Next">&#9197;</button>
+      </div>
+
+      <div class="extra">
+        <div class="volume-box">
+          <button id="mute" type="button" class="mute-btn">Vol</button>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" />
+          <span id="vol-text">80%</span>
+        </div>
+        <button id="autoplay" type="button" class="autoplay active">Autoplay: ON</button>
+      </div>
+    </div>
+
+    <div class="playlist-box">
+      <div class="playlist-top">
+        <h3>Playlist</h3>
+        <label for="file-input" class="add-btn">+ Choose MP3</label>
+        <input type="file" id="file-input" accept="audio/*" multiple hidden />
+      </div>
+
+      <ul id="playlist"></ul>
+    </div>
+  </div>
+
+  <audio id="audio"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
